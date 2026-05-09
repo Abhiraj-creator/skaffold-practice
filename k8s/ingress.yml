@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: queue-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+ 
+   - http:
+      paths:
+      - pathType: Prefix
+        path: "/"
+        backend:
+          service:
+            name: core-express-service
+            port: 
+              number: 80
+      - pathType: Prefix
+        path: "/api/notifications"
+        backend:
+          service:
+            name: notification-express-service
+            port:
+              number: 80
